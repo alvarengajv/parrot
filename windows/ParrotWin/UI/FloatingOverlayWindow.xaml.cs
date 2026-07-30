@@ -16,14 +16,14 @@ namespace ParrotWin.UI
         {
             var workArea = SystemParameters.WorkArea;
             Left = workArea.Left + (workArea.Width - Width) / 2;
-            Top = workArea.Bottom - Height - 40; // 40px acima da barra de tarefas
+            Top = workArea.Bottom - Height - 40; // 40px above taskbar
         }
 
         public void SetRecordingState()
         {
             Dispatcher.Invoke(() =>
             {
-                StatusText.Text = "Ouvindo...";
+                StatusText.Text = "Listening...";
                 StatusDot.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EF4444")); // Red
                 AudioLevelBar.Visibility = Visibility.Visible;
             });
@@ -33,7 +33,7 @@ namespace ParrotWin.UI
         {
             Dispatcher.Invoke(() =>
             {
-                StatusText.Text = "Transcrevendo...";
+                StatusText.Text = "Transcribing...";
                 StatusDot.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#3B82F6")); // Blue
                 AudioLevelBar.Value = 0;
             });
@@ -43,7 +43,7 @@ namespace ParrotWin.UI
         {
             Dispatcher.Invoke(() =>
             {
-                AudioLevelBar.Value = Math.Min(1.0, level * 3); // Amplifica a resposta visual do mic
+                AudioLevelBar.Value = Math.Min(1.0, level * 3); // Boost visual response for mic
             });
         }
     }

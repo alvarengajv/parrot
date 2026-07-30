@@ -11,9 +11,9 @@
                         ToolTipText="Parrot - Push-to-Talk Dictation">
             <tb:TaskbarIcon.ContextMenu>
                 <ContextMenu Background="#18181B" Foreground="#FAFAFA">
-                    <MenuItem Header="Configurações" Click="MenuSettings_Click"/>
+                    <MenuItem Header="Settings" Click="MenuSettings_Click"/>
                     <Separator/>
-                    <MenuItem Header="Sair" Click="MenuExit_Click"/>
+                    <MenuItem Header="Exit" Click="MenuExit_Click"/>
                 </ContextMenu>
             </tb:TaskbarIcon.ContextMenu>
         </tb:TaskbarIcon>

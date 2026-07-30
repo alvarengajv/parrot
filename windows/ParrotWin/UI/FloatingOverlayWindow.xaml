@@ -16,11 +16,11 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Status Dot (Gravando / Transcrevendo) -->
+            <!-- Status Dot (Recording / Transcribing) -->
             <Ellipse x:Name="StatusDot" Grid.Column="0" Width="12" Height="12" Fill="#EF4444" Margin="4,0,10,0"/>
 
             <!-- Status Text -->
-            <TextBlock x:Name="StatusText" Grid.Column="1" Text="Ouvindo..." Foreground="#F4F4F5" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock x:Name="StatusText" Grid.Column="1" Text="Listening..." Foreground="#F4F4F5" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
 
             <!-- Audio VU Level Meter Bar -->
             <ProgressBar x:Name="AudioLevelBar" Grid.Column="2" Width="40" Height="6" Minimum="0" Maximum="1" Value="0.2" Foreground="#10B981" Background="#27272A" BorderThickness="0"/>

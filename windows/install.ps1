@@ -1,4 +1,4 @@
-# Script de Instalação e Execução Direta do ParrotWin
+# Installation and Quick Run Script for ParrotWin
 Param(
     [switch]$LaunchAtStartup
 )
@@ -7,15 +7,15 @@ $PublishDir = Join-Path $PSScriptRoot "publish"
 $ExePath = Join-Path $PublishDir "ParrotWin.exe"
 
 if (-not (Test-Path $ExePath)) {
-    Write-Host "🔨 Gerando executável autônomo (Standalone) do ParrotWin..." -ForegroundColor Cyan
+    Write-Host "🔨 Building standalone executable for ParrotWin..." -ForegroundColor Cyan
     dotnet publish "$PSScriptRoot/ParrotWin/ParrotWin.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o $PublishDir
 }
 
-Write-Host "🚀 Iniciando o ParrotWin..." -ForegroundColor Green
+Write-Host "🚀 Launching ParrotWin..." -ForegroundColor Green
 Start-Process $ExePath
 
 if ($LaunchAtStartup) {
     $RegistryPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
     Set-ItemProperty -Path $RegistryPath -Name "ParrotWin" -Value "`"$ExePath`""
-    Write-Host "✅ ParrotWin adicionado à inicialização do Windows!" -ForegroundColor Yellow
+    Write-Host "✅ ParrotWin added to Windows Startup!" -ForegroundColor Yellow
 }

@@ -30,7 +30,6 @@ namespace ParrotWin
             _textInjector = new TextInjectorService();
             _hotkeyService = new GlobalHotkeyService();
 
-            // Configura inicialização no Windows se ativada
             if (_settingsService.Current.LaunchAtStartup)
             {
                 StartupService.SetLaunchAtStartup(true);
@@ -111,7 +110,7 @@ namespace ParrotWin
                 {
                     string text = string.Empty;
                     var settings = _settingsService.Current;
-                    string providerName = settings.Provider == TranscriptionProvider.LocalWhisper ? "Local (Whisper.net)" : "Nuvem (OpenAI)";
+                    string providerName = settings.Provider == TranscriptionProvider.LocalWhisper ? "Local (Whisper.net)" : "Cloud (OpenAI)";
 
                     if (settings.Provider == TranscriptionProvider.LocalWhisper)
                     {
@@ -124,10 +123,8 @@ namespace ParrotWin
 
                     if (!string.IsNullOrWhiteSpace(text))
                     {
-                        // Registra no histórico de transcrições
                         _historyService.AddItem(text, providerName);
 
-                        // Injeta texto na janela ativa
                         await _textInjector.InjectTextAsync(text, settings.RestoreClipboard);
 
                         if (settings.PlaySoundEffects)
@@ -138,7 +135,7 @@ namespace ParrotWin
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Erro na transcrição: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine($"Transcription error: {ex.Message}");
                 }
             }
 

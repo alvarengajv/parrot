@@ -99,7 +99,7 @@ namespace ParrotWin.UI
             s.RestoreClipboard = RestoreClipboardCheck.IsChecked == true;
 
             _settingsService.Save();
-            MessageBox.Show("Configurações salvas com sucesso!", "Parrot", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Settings saved successfully!", "Parrot", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
         }
 
@@ -108,13 +108,13 @@ namespace ParrotWin.UI
             if (HistoryListBox.SelectedItem is DictationHistoryItem item)
             {
                 Clipboard.SetText(item.Text);
-                MessageBox.Show("Texto copiado para a área de transferência!", "Parrot", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Text copied to clipboard!", "Parrot", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
         private void ClearHistory_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("Deseja realmente limpar todo o histórico de ditados?", "Parrot", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show("Are you sure you want to clear all dictation history?", "Parrot", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 _historyService.Clear();
             }
