@@ -1,8 +1,43 @@
 # parrot
 
-A minimal macOS dictation daemon. Push-to-talk, on-device transcription, text inserted at the cursor.
+A minimal dictation daemon for macOS and Windows. Push-to-talk, on-device transcription, text inserted at the cursor.
 
-## Install
+## Features
+
+- **Push-to-Talk**: Hold a hotkey (e.g. `fn` on macOS or `CapsLock` / `Alt+Space` on Windows), speak, release.
+- **On-Device & Fast**: Powered by Whisper models running locally with low latency.
+- **Auto Text Injection**: Automatically types or pastes the transcript right where your cursor is blinking.
+- **Subtle Visual Feedback**: Minimalist floating overlay indicator showing recording status and live mic audio levels.
+
+---
+
+## 🪟 Windows Version (ParrotWin)
+
+The Windows version is built natively in **C# / .NET 8 (WPF)** using **Whisper.net** for offline transcription and **Win32 Hooks** for global hotkeys.
+
+### Quick Start (Windows)
+
+1. Clone this repository:
+   ```cmd
+   git clone https://github.com/digimata/parrot.git
+   cd parrot
+   ```
+2. Build and run the Windows solution:
+   ```cmd
+   dotnet run --project windows/ParrotWin/ParrotWin.csproj
+   ```
+3. Use `CapsLock` (or your configured hotkey) to hold-to-talk, speak, and release to inject text at the active cursor position.
+
+### Stack (Windows)
+- **.NET 8 WPF** — Modern background application with System Tray icon & Floating Overlay.
+- **Whisper.net** — Local offline Whisper STT inference via GGML models.
+- **NAudio (WASAPI)** — High quality mic capture with automatic 16kHz resampler.
+- **Win32 Keyboard Hooks (`SetWindowsHookEx`)** — Low-level global push-to-talk hotkey detection.
+- **Clipboard & SendInput (`Ctrl+V`)** — Instant text insertion with automatic clipboard restoration.
+
+---
+
+## 🍎 macOS Version
 
 ```sh
 curl -fsSL https://digimata.github.io/parrot/install.sh | sh
@@ -10,50 +45,15 @@ parrot setup                       # grants mic + accessibility, downloads the m
 parrot install --launch-at-login   # optional — runs in the background on login
 ```
 
-**Requires:** macOS 14+ on Apple Silicon (M1 or newer). Transcription runs on the Apple Neural Engine via CoreML — so the installer refuses to run on Intel.
+**Requires:** macOS 14+ on Apple Silicon (M1 or newer). Transcription runs on the Apple Neural Engine via CoreML.
 
-The installer drops the binary in `/usr/local/bin/parrot`. Builds are unsigned for now, so the installer strips the quarantine xattr — once you've inspected the script you'll see exactly what it does.
-
-## How to use
-
-1. **Run it.** Either `parrot install --launch-at-login` (daemonized, runs forever, lives in the menu bar), or `parrot` in any terminal tab.
-2. **Click into the text field you want to dictate into** — Messages, the address bar, a Slack thread, anywhere a cursor blinks.
-3. **Hold the `fn` key, speak, release.** A small pill appears at the bottom of the screen while the mic is hot.
-4. **The transcript types itself in at the cursor** when you release. Usually within 200-300ms.
-
-That's it. There is no record button, no stop button, no "send" — `fn` is the whole interface.
-
-> **Note:** on most modern Macs the `fn` key is the bottom-left key. If yours is set to "Change input source" or "Show emoji & symbols," `parrot setup` will tell you how to flip it back to plain `fn`.
-
-## CLI
-
-```sh
-parrot                                 # run in the foreground (^C to quit)
-parrot setup                           # one-time setup: permissions + model download
-parrot install --launch-at-login       # register a LaunchAgent (background daemon)
-parrot install --uninstall             # remove the LaunchAgent
-parrot doctor                          # check permissions + fn key setting
-parrot models list                     # list available models
-parrot models download <id>            # pre-download a model
-parrot --model whisper-large-v3-turbo  # bigger, multilingual, slower first-run
-parrot --hotkey right-option           # change the push-to-talk key
-parrot --no-overlay                    # disable the bottom-of-screen pill
-```
-
-## Stack
-
+### Stack (macOS)
 - **Swift** — single SPM executable target
 - **WhisperKit** — Whisper inference via CoreML, ANE-accelerated
 - **AVAudioEngine** — mic capture
 - **CGEventTap** — global hotkey
 - **CGEvent** — text injection at cursor
-- **NSWindow** (borderless, click-through) — recording-indicator pill
 
-See [docs/architecture.md](docs/architecture.md) for design notes.
+## License
 
-## Build from source
-
-```sh
-swift build -c release
-.build/release/parrot --help
-```
+MIT License.

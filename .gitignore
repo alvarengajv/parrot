@@ -6,3 +6,14 @@
 
 # kdb auto-rendered task index (regenerate with `kdb render`)
 .tasks/
+
+# .NET / Windows build output & release archives
+bin/
+obj/
+publish/
+[Pp]ublish/
+*.user
+*.suo
+*.zip
+[Bb]in/
+[Oo]bj/

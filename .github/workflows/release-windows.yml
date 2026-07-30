@@ -1,0 +1,47 @@
+name: Release Windows App
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build & Publish Standalone Windows App
+        run: |
+          dotnet publish windows/ParrotWin/ParrotWin.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish/
+
+      - name: Compress Release Output
+        run: |
+          Compress-Archive -Path publish/* -DestinationPath ParrotWin-v1.0.0-Windows-x64.zip -Force
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ParrotWin-v1.0.0-Windows-x64.zip
+          name: Parrot for Windows ${{ github.ref_name }}
+          body: |
+            ## 🪟 Parrot for Windows (${{ github.ref_name }})
+            
+            Ditado por voz instantâneo Push-to-Talk para Windows com transcrição offline via Whisper.net!
+            
+            ### Como usar:
+            1. Baixe e descompacte o arquivo `ParrotWin-v1.0.0-Windows-x64.zip`.
+            2. Execute `ParrotWin.exe`.
+            3. Segure `CapsLock` (ou sua tecla configurada), fale e solte para ditar diretamente no cursor!
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
