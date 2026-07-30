@@ -1,71 +1,70 @@
-# parrot
+# Parrot for Windows (ParrotWin)
 
-A minimal dictation daemon for macOS and Windows. Push-to-talk, on-device transcription, text inserted at the cursor.
+An ultra-minimalist, fast, and local push-to-talk speech dictation app for Windows. Fale e o texto transcrito será digitado automaticamente na posição do seu cursor em qualquer programa.
 
-## Features
-
-- **Push-to-Talk**: Hold a hotkey (e.g. `fn` on macOS or `CapsLock` / `Alt+Space` on Windows), speak, release.
-- **On-Device & Fast**: Powered by Whisper models running locally with low latency.
-- **Auto Text Injection**: Automatically types or pastes the transcript right where your cursor is blinking.
-- **Subtle Visual Feedback**: Minimalist floating overlay indicator showing recording status and live mic audio levels.
+*Inspirado no projeto original [Parrot para macOS](https://github.com/digimata/parrot).*
 
 ---
 
-## 🪟 Windows Version (ParrotWin)
+## ⬇️ Download Direto (.exe)
 
-The Windows version is built natively in **C# / .NET 8 (WPF)** using **Whisper.net** for offline transcription and **Win32 Hooks** for global hotkeys.
-
-### ⬇️ Download Direto (.exe)
-
-Clique no botão abaixo para baixar o executável **ParrotWin.exe** pronto para usar (sem precisar descompactar):
+Clique no botão abaixo para baixar o executável **ParrotWin.exe** (sem precisar de instalação ou descompactação):
 
 [![Download ParrotWin.exe](https://img.shields.io/badge/Download-ParrotWin.exe%20(v1.0.0)-2563EB?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alvarengajv/parrot/releases/download/v1.0.0/ParrotWin.exe)
 
 > **Como usar:**
 > 1. Baixe o arquivo `ParrotWin.exe`.
 > 2. Clique duas vezes para executar.
-> 3. Pressione e segure **CapsLock** (ou a tecla configurada), fale o que deseja ditar e solte!
+> 3. Pressione e segure **CapsLock** (ou a tecla configurada no ícone da bandeja), fale o que deseja ditar e solte!
 
 ---
 
-### Quick Start (Devs / Build from Source)
+## ✨ Recursos & Superpowers
 
-1. Clone this repository branch:
-   ```cmd
-   git clone -b feat/windows https://github.com/alvarengajv/parrot.git
-   cd parrot
-   ```
-2. Run installer / launcher:
-   ```cmd
-   .\windows\install.ps1
-   ```
-
-### Stack (Windows)
-- **.NET 8 WPF** — Modern background application with System Tray icon & Floating Overlay.
-- **Whisper.net** — Local offline Whisper STT inference via GGML models.
-- **NAudio (WASAPI)** — High quality mic capture with automatic 16kHz resampler.
-- **Win32 Keyboard Hooks (`SetWindowsHookEx`)** — Low-level global push-to-talk hotkey detection.
-- **Clipboard & SendInput (`Ctrl+V`)** — Instant text insertion with automatic clipboard restoration.
+- 🎤 **Push-to-Talk Instantâneo**: Segure a tecla de atalho (`CapsLock`, `Alt+Space`, `RightCtrl`, `F12`, `F9`), fale e solte.
+- 🔒 **100% Offline & Privado**: Transcrição local executada no seu computador via **Whisper.net** (modelos GGML).
+- ☁️ **Modo Híbrido (Opcional)**: Suporte opcional à API OpenAI Whisper nas configurações.
+- ⚡ **Injeção de Texto Inteligente**: Cola o texto automaticamente na janela ativa e restaura o conteúdo anterior da sua área de transferência.
+- 📜 **Histórico de Ditados**: Painel visual com as últimas 100 transcrições ditadas para consulta ou cópia rápida.
+- 🚀 **Inicialização Automática**: Opção de iniciar automaticamente junto com o Windows no System Tray.
+- 🎨 **Interface Flutuante**: Indicador visual minimalista em dark mode exibindo o nível do microfone em tempo real.
 
 ---
 
-## 🍎 macOS Version
+## 🛠️ Compilar do Código Fonte (Devs)
 
-```sh
-curl -fsSL https://digimata.github.io/parrot/install.sh | sh
-parrot setup                       # grants mic + accessibility, downloads the model
-parrot install --launch-at-login   # optional — runs in the background on login
+### Requisitos
+- Windows 10/11
+- .NET 8 SDK
+
+### Execução / Build
+```powershell
+# Clonar o repositório
+git clone -b feat/windows https://github.com/alvarengajv/parrot.git
+cd parrot
+
+# Rodar via script de instalação rápida
+.\windows\install.ps1
 ```
 
-**Requires:** macOS 14+ on Apple Silicon (M1 or newer). Transcription runs on the Apple Neural Engine via CoreML.
+Ou via CLI do .NET:
+```powershell
+dotnet run --project windows/ParrotWin/ParrotWin.csproj
+```
 
-### Stack (macOS)
-- **Swift** — single SPM executable target
-- **WhisperKit** — Whisper inference via CoreML, ANE-accelerated
-- **AVAudioEngine** — mic capture
-- **CGEventTap** — global hotkey
-- **CGEvent** — text injection at cursor
+---
 
-## License
+## 🏗️ Arquitetura (Windows Stack)
 
-MIT License.
+- **C# / .NET 8 WPF** — Aplicação nativa de segundo plano com System Tray icon & Floating Overlay.
+- **Whisper.net** — Processamento offline do modelo Whisper via GGML.
+- **NAudio (WASAPI)** — Captura do microfone com reamostragem em memória para 16kHz 16-bit Mono.
+- **Win32 Keyboard Hooks (`SetWindowsHookEx`)** — Detecção global de atalhos em nível de sistema.
+- **Clipboard API & SendInput (`Ctrl+V`)** — Injeção rápida de caracteres com suporte a acentuação e emojis.
+
+---
+
+## 📄 Licença e Créditos
+
+Distribuído sob a licença **MIT**.  
+Projeto desenvolvido por João Vitor Alvarenga, inspirado no conceito do [Parrot (macOS)](https://github.com/digimata/parrot) criado por digimata.
