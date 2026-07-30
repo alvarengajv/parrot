@@ -25,14 +25,11 @@ jobs:
         run: |
           dotnet publish windows/ParrotWin/ParrotWin.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish/
 
-      - name: Compress Release Output
-        run: |
-          Compress-Archive -Path publish/* -DestinationPath ParrotWin-v1.0.0-Windows-x64.zip -Force
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
-          files: ParrotWin-v1.0.0-Windows-x64.zip
+          files: |
+            publish/ParrotWin.exe
           name: Parrot for Windows ${{ github.ref_name }}
           body: |
             ## 🪟 Parrot for Windows (${{ github.ref_name }})
@@ -40,8 +37,8 @@ jobs:
             Ditado por voz instantâneo Push-to-Talk para Windows com transcrição offline via Whisper.net!
             
             ### Como usar:
-            1. Baixe e descompacte o arquivo `ParrotWin-v1.0.0-Windows-x64.zip`.
-            2. Execute `ParrotWin.exe`.
+            1. Baixe o executável `ParrotWin.exe` diretamente abaixo.
+            2. Clique duas vezes para executar.
             3. Segure `CapsLock` (ou sua tecla configurada), fale e solte para ditar diretamente no cursor!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

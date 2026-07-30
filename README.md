@@ -15,15 +15,15 @@ A minimal dictation daemon for macOS and Windows. Push-to-talk, on-device transc
 
 The Windows version is built natively in **C# / .NET 8 (WPF)** using **Whisper.net** for offline transcription and **Win32 Hooks** for global hotkeys.
 
-### ⬇️ Download Direto (Versão Pronta para Windows)
+### ⬇️ Download Direto (.exe)
 
-Clique no botão abaixo para baixar o executável pronto em 1 clique:
+Clique no botão abaixo para baixar o executável **ParrotWin.exe** pronto para usar (sem precisar descompactar):
 
-[![Download para Windows](https://img.shields.io/badge/Download-ParrotWin%20for%20Windows%20(v1.0.0)-2563EB?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alvarengajv/parrot/releases/download/v1.0.0/ParrotWin-v1.0.0-x64.zip)
+[![Download ParrotWin.exe](https://img.shields.io/badge/Download-ParrotWin.exe%20(v1.0.0)-2563EB?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alvarengajv/parrot/releases/download/v1.0.0/ParrotWin.exe)
 
 > **Como usar:**
-> 1. Baixe e extraia o arquivo `ParrotWin-v1.0.0-x64.zip`.
-> 2. Execute `ParrotWin.exe`.
+> 1. Baixe o arquivo `ParrotWin.exe`.
+> 2. Clique duas vezes para executar.
 > 3. Pressione e segure **CapsLock** (ou a tecla configurada), fale o que deseja ditar e solte!
 
 ---
