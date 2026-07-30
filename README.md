@@ -15,18 +15,30 @@ A minimal dictation daemon for macOS and Windows. Push-to-talk, on-device transc
 
 The Windows version is built natively in **C# / .NET 8 (WPF)** using **Whisper.net** for offline transcription and **Win32 Hooks** for global hotkeys.
 
-### Quick Start (Windows)
+### ⬇️ Download Direto (Versão Pronta para Windows)
 
-1. Clone this repository:
+Clique no botão abaixo para baixar o executável pronto em 1 clique:
+
+[![Download para Windows](https://img.shields.io/badge/Download-ParrotWin%20for%20Windows%20(v1.0.0)-2563EB?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alvarengajv/parrot/releases/download/v1.0.0/ParrotWin-v1.0.0-x64.zip)
+
+> **Como usar:**
+> 1. Baixe e extraia o arquivo `ParrotWin-v1.0.0-x64.zip`.
+> 2. Execute `ParrotWin.exe`.
+> 3. Pressione e segure **CapsLock** (ou a tecla configurada), fale o que deseja ditar e solte!
+
+---
+
+### Quick Start (Devs / Build from Source)
+
+1. Clone this repository branch:
    ```cmd
-   git clone https://github.com/digimata/parrot.git
+   git clone -b feat/windows https://github.com/alvarengajv/parrot.git
    cd parrot
    ```
-2. Build and run the Windows solution:
+2. Run installer / launcher:
    ```cmd
-   dotnet run --project windows/ParrotWin/ParrotWin.csproj
+   .\windows\install.ps1
    ```
-3. Use `CapsLock` (or your configured hotkey) to hold-to-talk, speak, and release to inject text at the active cursor position.
 
 ### Stack (Windows)
 - **.NET 8 WPF** — Modern background application with System Tray icon & Floating Overlay.
